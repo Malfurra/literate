@@ -28,23 +28,15 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Restore or Generate Release Keystore
+      - name: Restore Release Keystore
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
-          STORE_PASS: ${{ secrets.LITERATE_STORE_PASS || 'Literate2026!' }}
-          KEY_PASS: ${{ secrets.LITERATE_KEY_PASS || 'Literate2026!' }}
         run: |
-          if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
-            echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > app/literate-release.jks
-          elif [ ! -f app/literate-release.jks ]; then
-            keytool -genkeypair -v \
-              -keystore app/literate-release.jks \
-              -alias literate_release \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$STORE_PASS" \
-              -keypass "$KEY_PASS" \
-              -dname "CN=LITERATE, OU=App, O=LITERATE, L=Jakarta, S=DKI, C=ID"
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "::error::RELEASE_KEYSTORE_BASE64 secret is not set. Set the RELEASE_KEYSTORE_BASE64, LITERATE_STORE_PASS and LITERATE_KEY_PASS repository secrets (see issue #3) and re-run this workflow. The workflow no longer generates a keystore: a generated keystore would be signed with a public default password."
+            exit 1
           fi
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > app/literate-release.jks
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
@@ -83,8 +75,8 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
-          LITERATE_STORE_PASS: ${{ secrets.LITERATE_STORE_PASS || 'Literate2026!' }}
-          LITERATE_KEY_PASS: ${{ secrets.LITERATE_KEY_PASS || 'Literate2026!' }}
+          LITERATE_STORE_PASS: ${{ secrets.LITERATE_STORE_PASS }}
+          LITERATE_KEY_PASS: ${{ secrets.LITERATE_KEY_PASS }}
         run: ./gradlew assembleRelease -PversionName=${{ steps.version.outputs.version }} -PversionCode=${{ github.run_number }} --stacktrace
 
       - name: Prepare APK filename
