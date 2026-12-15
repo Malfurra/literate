@@ -21,7 +21,7 @@ buildscript {
             "io.netty:netty-handler-proxy:4.1.137.Final",
             "io.netty:netty-resolver:4.1.137.Final",
             "io.netty:netty-transport:4.1.137.Final",
-            "io.netty:netty-transport-native-unix-common:4.1.137.Final",
+            "io.netty:netty-transport-native-unix-common:4.2.22.Final",
             // BouncyCastle 1.85 clears every open BC alert (newest
             // fixes are in 1.85; bcpkix needs 1.84, bcprov needs 1.85).
             "org.bouncycastle:bcprov-jdk18on:1.85",
