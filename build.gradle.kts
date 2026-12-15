@@ -32,7 +32,7 @@ buildscript {
             // breaks on a removed API, drop this line and revisit with
             // the AGP upgrade instead.
             "com.google.guava:guava:33.7.2-jre",
-            "com.google.protobuf:protobuf-java:3.25.5",
+            "com.google.protobuf:protobuf-java:4.37.0",
             "com.google.protobuf:protobuf-java-util:3.25.5",
             "commons-io:commons-io:2.14.0",
             "org.apache.commons:commons-compress:1.26.0",
