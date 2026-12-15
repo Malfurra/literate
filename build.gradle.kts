@@ -34,7 +34,7 @@ buildscript {
             "com.google.guava:guava:33.7.2-jre",
             "com.google.protobuf:protobuf-java:3.25.5",
             "com.google.protobuf:protobuf-java-util:3.25.5",
-            "commons-io:commons-io:2.14.0",
+            "commons-io:commons-io:2.22.0",
             "org.apache.commons:commons-compress:1.26.0",
             // Commons Compress 1.26.0 newly depends on Commons Lang3
             // 3.14.0 (1.21 did not), which has CVE-2025-48924;
